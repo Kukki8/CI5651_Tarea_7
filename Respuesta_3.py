@@ -9,7 +9,7 @@ def orientacion(p1, p2, r):
     # 1: Izquierda, -1: Derecha
     return 1 if prodCruz > 0 else -1
 
-def distancia(p1, p2):
+def distanciaCuadrada(p1, p2):
     return (p1[0] - p2[0])**2 + (p1[1] - p2[1])**2
 
 def conseguirPivote(C):
@@ -32,7 +32,7 @@ def grahamScan(C):
     p = conseguirPivote(pList)
     pList.remove(p)
     
-    pList.sort(key=lambda punto: (orientacion(p, punto, (p[0] + 100, p[1])), distancia(p, punto)))
+    pList.sort(key=lambda punto: (orientacion(p, punto, (p[0] + 100, p[1])), distanciaCuadrada(p, punto)))
     
     ch = [] 
     ch.append(p)
@@ -86,3 +86,4 @@ capas2 = contarCapas(P2)
 print(f"Puntos de entrada: {P2}")
 
 print(f"El número de capas convexas es: {capas2}")
+
