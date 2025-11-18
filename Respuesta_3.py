@@ -1,10 +1,5 @@
 import random
 
-class Punto:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
-
 def orientacion(p1, p2, r):
     prodCruz = (p2[1] - p1[1]) * (r[0] - p2[0]) - \
           (p2[0] - p1[0]) * (r[1] - p2[1])
@@ -89,4 +84,5 @@ random.shuffle(P2)
 capas2 = contarCapas(P2)
 
 print(f"Puntos de entrada: {P2}")
+
 print(f"El número de capas convexas es: {capas2}")
